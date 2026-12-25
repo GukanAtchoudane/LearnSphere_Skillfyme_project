@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { Course } from '../models/Course.js';
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/skillfyme';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://host.minikube.internal:27017/skillfyme';
 
 const SEED_COURSES = [
   {

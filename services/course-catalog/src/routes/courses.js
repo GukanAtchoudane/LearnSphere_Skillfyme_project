@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { Course } from '../models/Course.js';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { logger } from '../utils/logger.js';
 
 export const coursesRouter = Router();

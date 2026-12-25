@@ -22,7 +22,7 @@ func main() {
 	}
 
 	// DB connection
-	dbURL := getEnv("DATABASE_URL", "postgres://skillfyme:skillfyme_secret@localhost:5432/skillfyme?sslmode=disable")
+	dbURL := getEnv("DATABASE_URL", "postgres://skillfyme:skillfyme_secret@host.minikube.internal:5432/skillfyme?sslmode=disable")
 	var err error
 	db, err = sql.Open("postgres", dbURL)
 	if err != nil {

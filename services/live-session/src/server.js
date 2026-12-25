@@ -75,6 +75,6 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: err.message });
 });
 
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/skillfyme')
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://host.minikube.internal:27017/skillfyme')
   .then(() => app.listen(PORT, () => logger.info({ port: PORT }, 'Live Session service started')))
   .catch((err) => { logger.error(err); process.exit(1); });
