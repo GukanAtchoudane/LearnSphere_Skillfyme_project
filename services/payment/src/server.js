@@ -10,7 +10,7 @@ const logger = pino({ level: process.env.LOG_LEVEL || 'info', base: { service: '
 const app = express();
 const PORT = process.env.PORT || 9107;
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL || 'postgresql://skillfyme:skillfyme_secret@localhost:5432/skillfyme' });
+const pool = new Pool({ connectionString: process.env.DATABASE_URL || 'postgresql://skillfyme:skillfyme_secret@host.minikube.internal:5432/skillfyme' });
 
 app.use(helmet()); app.use(cors()); app.use(express.json()); app.use(pinoHttp({ logger }));
 
