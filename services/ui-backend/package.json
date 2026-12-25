@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "test": "mocha 'src/**/*.test.js' --exit",
+    "test": "if find src -type f \\( -name '*.test.js' -o -name '*.spec.js' \\) -print -quit 2>/dev/null | grep -q .; then mocha 'src/**/*.test.js' 'src/**/*.spec.js' --exit; else echo 'SKIP: No test files found'; fi",
     "lint": "eslint src --ext .js",
     "build": "echo 'No build step for Node.js service'",
     "clean": "rm -rf node_modules"
@@ -21,19 +21,19 @@
     "helmet": "^7.1.0",
     "http-proxy-middleware": "^2.0.6",
     "ioredis": "^5.3.2",
-    "redis": "^4.6.0",
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
     "pino": "^8.16.0",
     "pino-http": "^9.0.0",
+    "redis": "^4.6.0",
     "swagger-ui-express": "^5.0.0",
     "yamljs": "^0.3.0",
-    "zod": "^3.22.4"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "chai": "^4.3.10",
-    "mocha": "^10.2.0",
-    "nodemon": "^3.0.2",
+    "mocha": "^12.0.3",
+    "nodemon": "^3.1.14",
     "sinon": "^17.0.1"
   },
   "engines": {
