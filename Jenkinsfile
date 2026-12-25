@@ -12,8 +12,8 @@ pipeline {
     }
 
     environment {
-        REGISTRY = 'ghcr.io'
-        IMAGE_OWNER = 'gukanatchoudane'
+        REGISTRY = 'docker.io'
+        IMAGE_OWNER = 'gukan2312'
     }
 
     stages {
@@ -91,20 +91,20 @@ pipeline {
             }
         }
 
-        stage('Push Images to GHCR') {
+        stage('Push Images to Docker Hub') {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'ghcr-creds',
-                        usernameVariable: 'GHCR_USER',
-                        passwordVariable: 'GHCR_TOKEN'
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKERHUB_USER',
+                        passwordVariable: 'DOCKERHUB_TOKEN'
                     )
                 ]) {
                     sh '''
                         set -eu
 
-                        echo "$GHCR_TOKEN" | docker login ghcr.io \
-                            -u "$GHCR_USER" \
+                        echo "$DOCKERHUB_TOKEN" | docker login \
+                            -u "$DOCKERHUB_USER" \
                             --password-stdin
 
                         for service in \
@@ -113,6 +113,8 @@ pipeline {
                             credits-currency enrollment payment notification
                         do
                             IMAGE="$REGISTRY/$IMAGE_OWNER/learnsphere-$service"
+
+                            echo "Pushing $IMAGE:$IMAGE_TAG"
 
                             docker push "$IMAGE:$IMAGE_TAG"
                             docker push "$IMAGE:latest"
@@ -126,7 +128,7 @@ pipeline {
     post {
         always {
             sh '''
-                docker logout ghcr.io || true
+                docker logout || true
                 docker image prune -f || true
             '''
         }
